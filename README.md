@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# 旧ポートフォリオ
+
+岩倉隼人（duck-ahiru-Z）の旧ポートフォリオサイトです。AstroとTailwind CSSで、作品・受賞歴などを紹介します。
+
+公開先: https://duck-ahiru-z.github.io/portfolio-old/
+
+現在のポートフォリオのソースは [portfolio](https://github.com/duck-ahiru-Z/portfolio) を参照してください。
+
+## ローカル開発
+
+Node.jsとnpmを用意し、リポジトリのルートで実行します。既存のGitHub ActionsではNode.js 20を指定しています。
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+ターミナルに表示されるURLを開きます。終了は Ctrl+C です。
 
-## 🚀 Project Structure
+### ビルドと確認
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+通常のローカルビルドは `astro.config.mjs` の `base: '/portfolio'` を利用します。ローカルの表示URLもそのベースパスに合わせてください。
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+GitHub Pagesのデプロイ用ビルドは、ワークフローがPages設定から取得したsiteとbaseで上書きします。`/portfolio-old/` に合わせた出力をローカルで確認する場合は、次のように指定できます。
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm run build -- --site https://duck-ahiru-z.github.io --base /portfolio-old
+npm run preview
+```
 
-## 🧞 Commands
+## 主な構成
 
-All commands are run from the root of the project, from a terminal:
+- `src/pages/index.astro`: ポートフォリオのページ
+- `src/layouts/Layout.astro`: 共通レイアウト
+- `src/data/products.json`: 作品データ
+- `src/data/awards.json`: 受賞歴データ
+- `src/styles/global.css`: 共通スタイル
+- `astro.config.mjs`: AstroとTailwind CSSの設定
+- `.github/workflows/astro.yml`: GitHub Pagesへのビルド・デプロイ
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+作品や受賞歴の更新は、該当するJSONとページでの利用箇所を確認してください。
